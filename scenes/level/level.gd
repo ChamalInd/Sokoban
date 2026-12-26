@@ -57,11 +57,40 @@ func cell_is_wall(cell: Vector2i) -> bool:
 	return walls.get_cell_source_id(cell) != NO_SOURCE_ID
 
 
+func cell_is_box(cell: Vector2i) -> bool:
+	return boxes.get_cell_source_id(cell) != NO_SOURCE_ID
+
+
+func cell_is_empty(cell: Vector2i) -> bool:
+	return !cell_is_box(cell) and !cell_is_wall(cell)
+	
+	
+func box_can_move(box_cell: Vector2i, direction: Vector2i) -> bool:
+	return cell_is_empty(box_cell + direction)
+
+
+func move_box(box_cell: Vector2i, direction: Vector2i) -> void:
+	var dest: Vector2i = box_cell + direction
+	boxes.erase_cell(box_cell)
+	
+	var layer_type: LevelLayout.LayerType = LevelLayout.LayerType.Box
+	
+	if dest in target.get_used_cells():
+		layer_type = LevelLayout.LayerType.TargetBox
+	
+	boxes.set_cell(dest, SOURCE_ID, SOURCE_COORDS[layer_type])
+
+
 func move_player(direction: Vector2i) -> void:
 	if direction == Vector2i.ZERO: return
 	var destination: Vector2i = direction + player_tile
 	
 	if cell_is_wall(destination): return
+	
+	if cell_is_box(destination) and !box_can_move(destination, direction): return
+	
+	if cell_is_box(destination): move_box(destination, direction)
+	
 	place_player(destination)
 
 
