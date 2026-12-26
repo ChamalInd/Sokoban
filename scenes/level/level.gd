@@ -39,13 +39,21 @@ func setup_layer(lt: LevelLayout.LayerType, map: TileMapLayer, layout: LevelLayo
 		map.set_cell(tc, SOURCE_ID, SOURCE_COORDS[lt])
 
 
+func center_map() -> void:
+	var map_middle: Vector2i = floors.get_used_rect().get_center()
+	var map_local: Vector2 = floors.to_global(floors.map_to_local(map_middle))
+	tile_layers.position = floors.get_viewport_rect().get_center() - map_local
+
+
 func setup_level() -> void:
 	clear_all_tiles()
-	var level_layout: LevelLayout = LevelData.get_level_data("4")
+	var level_layout: LevelLayout = LevelData.get_level_data("1")
 	
 	setup_layer(LevelLayout.LayerType.Floor, floors, level_layout)
 	setup_layer(LevelLayout.LayerType.Wall, walls, level_layout)
 	setup_layer(LevelLayout.LayerType.Target, target, level_layout)
 	setup_layer(LevelLayout.LayerType.Box, boxes, level_layout)
 	setup_layer(LevelLayout.LayerType.TargetBox, boxes, level_layout)
+	
+	center_map()
 	
