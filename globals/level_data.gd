@@ -14,6 +14,10 @@ func get_level_data(level_number: String) -> LevelLayout:
 		return null
 	
 	return _level_data[level_number]
+	
+
+func get_level_names() -> Array[String]:
+	return _level_data.keys()
 
 
 func load_level_data() -> void:

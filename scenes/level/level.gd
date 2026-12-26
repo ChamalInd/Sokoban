@@ -132,7 +132,7 @@ func place_player(position: Vector2i) -> void:
 
 func setup_level() -> void:
 	clear_all_tiles()
-	var level_layout: LevelLayout = LevelData.get_level_data("1")
+	var level_layout: LevelLayout = LevelData.get_level_data(GameManager.level_selected)
 	
 	setup_layer(LevelLayout.LayerType.Floor, floors, level_layout)
 	setup_layer(LevelLayout.LayerType.Wall, walls, level_layout)

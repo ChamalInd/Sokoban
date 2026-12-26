@@ -33,13 +33,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 24
+theme_override_constants/margin_left = 84
 theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
+theme_override_constants/margin_right = 84
 theme_override_constants/margin_bottom = 24
 
 [node name="VB" type="VBoxContainer" parent="MC" unique_id=647490411]
 layout_mode = 2
+theme_override_constants/separation = 84
 
 [node name="Label" type="Label" parent="MC/VB" unique_id=1126924273]
 layout_mode = 2
@@ -47,3 +48,12 @@ text = "SOKOBAN"
 label_settings = ExtResource("2_8k1d3")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="MC/VB" unique_id=1942417457]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 8
