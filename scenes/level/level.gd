@@ -5,6 +5,7 @@ extends Node
 @onready var target: TileMapLayer = $TileLayers/Target
 @onready var boxes: TileMapLayer = $TileLayers/Boxes
 @onready var tile_layers: Node2D = $TileLayers
+@onready var player: AnimatedSprite2D = $Player
 
 
 const SOURCE_ID: int = 0
@@ -43,6 +44,10 @@ func center_map() -> void:
 	var map_middle: Vector2i = floors.get_used_rect().get_center()
 	var map_local: Vector2 = floors.to_global(floors.map_to_local(map_middle))
 	tile_layers.position = floors.get_viewport_rect().get_center() - map_local
+	
+	
+func place_player(layout: LevelLayout) -> void:
+	player.global_position = floors.to_global(floors.map_to_local(layout.player_start))
 
 
 func setup_level() -> void:
@@ -56,4 +61,5 @@ func setup_level() -> void:
 	setup_layer(LevelLayout.LayerType.TargetBox, boxes, level_layout)
 	
 	center_map()
+	place_player(level_layout)
 	

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dk0welvsd71dt" path="res://scenes/level/level.gd" id="1_i166f"]
 [ext_resource type="PackedScene" uid="uid://dd372m1sc8s7m" path="res://scenes/game_ui/game_ui.tscn" id="2_nbgty"]
 [ext_resource type="TileSet" uid="uid://c51m3iot1ud13" path="res://resources/level_tiles.tres" id="4_qkmgm"]
+[ext_resource type="PackedScene" uid="uid://bgbqws5kgntbt" path="res://scenes/player/player.tscn" id="5_hnne4"]
 
 [node name="Level" type="Node" unique_id=720878197]
 script = ExtResource("1_i166f")
@@ -33,3 +34,5 @@ tile_map_data = PackedByteArray("AAAFAAYAAAABAAAAAAAJAAYAAAABAAAAAAAFAAQAAAABAAA
 tile_set = ExtResource("4_qkmgm")
 
 [node name="GameUi" parent="." unique_id=379966749 instance=ExtResource("2_nbgty")]
+
+[node name="Player" parent="." unique_id=367165899 instance=ExtResource("5_hnne4")]
