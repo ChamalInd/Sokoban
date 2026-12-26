@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dd372m1sc8s7m"]
+
+[ext_resource type="LabelSettings" uid="uid://lhpiui0uixmg" path="res://resources/ui_label_normal.tres" id="1_sq0em"]
+
+[node name="GameUi" type="Control" unique_id=379966749]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MC" type="MarginContainer" parent="." unique_id=348263021]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="HB" type="HBoxContainer" parent="MC" unique_id=2106473209]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="MC/HB" unique_id=1003780302]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "LEVEL"
+label_settings = ExtResource("1_sq0em")
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="MC/HB" unique_id=806596855]
+layout_mode = 2
+text = "00"
+label_settings = ExtResource("1_sq0em")
+vertical_alignment = 1
+
+[node name="HB2" type="HBoxContainer" parent="MC" unique_id=1998368419]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="MC/HB2" unique_id=438056516]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "MOVES"
+label_settings = ExtResource("1_sq0em")
+vertical_alignment = 1
+
+[node name="MovesLabel" type="Label" parent="MC/HB2" unique_id=1032468238]
+layout_mode = 2
+text = "LEVEL"
+label_settings = ExtResource("1_sq0em")
+vertical_alignment = 1
+
+[node name="HB3" type="HBoxContainer" parent="MC" unique_id=1670038248]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="MC/HB3" unique_id=1617926505]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "BEST"
+label_settings = ExtResource("1_sq0em")
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="MC/HB3" unique_id=1677473139]
+layout_mode = 2
+text = "LEVEL"
+label_settings = ExtResource("1_sq0em")
+horizontal_alignment = 2
+vertical_alignment = 1
