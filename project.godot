@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://bxnkkccffylgi"
 LevelData="*uid://dfvum8123dqe8"
+ScoreSync="*uid://bdmx3ce1ol0kq"
 
 [display]
 
