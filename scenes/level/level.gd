@@ -6,6 +6,7 @@ extends Node
 @onready var boxes: TileMapLayer = $TileLayers/Boxes
 @onready var tile_layers: Node2D = $TileLayers
 @onready var player: AnimatedSprite2D = $Player
+@onready var game_ui: Control = $GameUi
 
 
 const SOURCE_ID: int = 0
@@ -19,10 +20,13 @@ const SOURCE_COORDS: Dictionary[LevelLayout.LayerType, Vector2i] = {
 }
 
 var player_tile: Vector2i = Vector2i.ZERO
+var game_over: bool = false
 
 
 func get_input_direction() -> Vector2i:
 	var move_direction: Vector2i = Vector2i.ZERO
+	
+	if game_over: return move_direction
 	
 	if Input.is_action_just_pressed("ui_right"):
 		move_direction = Vector2i.RIGHT
@@ -51,6 +55,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	setup_level()
+	
+
+func check_game_state() -> void:
+	for t in target.get_used_cells():
+		if not cell_is_box(t): return
+	
+	game_over = true
+	game_ui.show_game_over()
 	
 
 func cell_is_wall(cell: Vector2i) -> bool:
@@ -92,6 +104,8 @@ func move_player(direction: Vector2i) -> void:
 	if cell_is_box(destination): move_box(destination, direction)
 	
 	place_player(destination)
+	game_ui.add_move()
+	check_game_state()
 
 
 func clear_all_tiles() -> void:

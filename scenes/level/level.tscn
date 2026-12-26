@@ -14,6 +14,8 @@ position = Vector2(690, 529)
 scale = Vector2(1.9, 1.9)
 texture = ExtResource("1_h3e3j")
 
+[node name="GameUi" parent="." unique_id=379966749 instance=ExtResource("2_nbgty")]
+
 [node name="TileLayers" type="Node2D" parent="." unique_id=1284271031]
 modulate = Color(0.6431373, 0.6431373, 0.6431373, 1)
 
@@ -32,7 +34,5 @@ tile_set = ExtResource("4_qkmgm")
 [node name="Boxes" type="TileMapLayer" parent="TileLayers" unique_id=2098266212]
 tile_map_data = PackedByteArray("AAAFAAYAAAABAAAAAAAJAAYAAAABAAAAAAAFAAQAAAABAAAAAAA=")
 tile_set = ExtResource("4_qkmgm")
-
-[node name="GameUi" parent="." unique_id=379966749 instance=ExtResource("2_nbgty")]
 
 [node name="Player" parent="." unique_id=367165899 instance=ExtResource("5_hnne4")]
