@@ -9,6 +9,7 @@ extends Node
 
 
 const SOURCE_ID: int = 0
+const NO_SOURCE_ID: int = -1
 const SOURCE_COORDS: Dictionary[LevelLayout.LayerType, Vector2i] = {
 	LevelLayout.LayerType.Floor: Vector2i(4, 0),
 	LevelLayout.LayerType.Wall: Vector2i(0, 0),
@@ -52,9 +53,16 @@ func _ready() -> void:
 	setup_level()
 	
 
+func cell_is_wall(cell: Vector2i) -> bool:
+	return walls.get_cell_source_id(cell) != NO_SOURCE_ID
+
+
 func move_player(direction: Vector2i) -> void:
 	if direction == Vector2i.ZERO: return
-	place_player(direction + player_tile)
+	var destination: Vector2i = direction + player_tile
+	
+	if cell_is_wall(destination): return
+	place_player(destination)
 
 
 func clear_all_tiles() -> void:
