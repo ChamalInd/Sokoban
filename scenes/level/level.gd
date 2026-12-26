@@ -17,16 +17,44 @@ const SOURCE_COORDS: Dictionary[LevelLayout.LayerType, Vector2i] = {
 	LevelLayout.LayerType.TargetBox: Vector2i(2, 0)
 }
 
+var player_tile: Vector2i = Vector2i.ZERO
+
+
+func get_input_direction() -> Vector2i:
+	var move_direction: Vector2i = Vector2i.ZERO
+	
+	if Input.is_action_just_pressed("ui_right"):
+		move_direction = Vector2i.RIGHT
+		player.play("right")
+	if Input.is_action_just_pressed("ui_left"):
+		move_direction = Vector2i.LEFT
+		player.play("left")
+	if Input.is_action_just_pressed("ui_up"):
+		move_direction = Vector2i.UP
+		player.play("up")
+	if Input.is_action_just_pressed("ui_down"):
+		move_direction = Vector2i.DOWN
+		player.play("down")
+	
+	return move_direction
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		GameManager.load_main()
 	elif event.is_action_pressed("reload"):
 		get_tree().reload_current_scene()
+	else:
+		move_player(get_input_direction())
 
 
 func _ready() -> void:
 	setup_level()
+	
+
+func move_player(direction: Vector2i) -> void:
+	if direction == Vector2i.ZERO: return
+	place_player(direction + player_tile)
 
 
 func clear_all_tiles() -> void:
@@ -46,8 +74,9 @@ func center_map() -> void:
 	tile_layers.position = floors.get_viewport_rect().get_center() - map_local
 	
 	
-func place_player(layout: LevelLayout) -> void:
-	player.global_position = floors.to_global(floors.map_to_local(layout.player_start))
+func place_player(position: Vector2i) -> void:
+	player.global_position = floors.to_global(floors.map_to_local(position))
+	player_tile = position
 
 
 func setup_level() -> void:
@@ -61,5 +90,5 @@ func setup_level() -> void:
 	setup_layer(LevelLayout.LayerType.TargetBox, boxes, level_layout)
 	
 	center_map()
-	place_player(level_layout)
+	place_player(level_layout.player_start)
 	
