@@ -6,6 +6,14 @@ var _level_data: Dictionary[String, LevelLayout]
 
 func _enter_tree() -> void:
 	load_level_data()
+	
+	
+func get_level_data(level_number: String) -> LevelLayout:
+	if !_level_data.has(level_number):
+		push_error("Level no found")
+		return null
+	
+	return _level_data[level_number]
 
 
 func load_level_data() -> void:

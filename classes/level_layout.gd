@@ -14,6 +14,11 @@ const JSON_MAP: Dictionary[LayerType, String] = {
 var player_start: Vector2i = Vector2i.ZERO
 var _tiles: Dictionary
 
+
+func get_tiles_for_layer(lt: LayerType) -> Array[Vector2i]:
+	return _tiles.get(lt, [])
+
+
 func parse(data: Dictionary) -> void:
 	var ps: Dictionary = data.player_start
 	player_start = Vector2i(ps.x, ps.y)

@@ -1,8 +1,51 @@
 extends Node
 
+@onready var floors: TileMapLayer = $TileLayers/Floors
+@onready var walls: TileMapLayer = $TileLayers/Walls
+@onready var target: TileMapLayer = $TileLayers/Target
+@onready var boxes: TileMapLayer = $TileLayers/Boxes
+@onready var tile_layers: Node2D = $TileLayers
+
+
+const SOURCE_ID: int = 0
+const SOURCE_COORDS: Dictionary[LevelLayout.LayerType, Vector2i] = {
+	LevelLayout.LayerType.Floor: Vector2i(4, 0),
+	LevelLayout.LayerType.Wall: Vector2i(0, 0),
+	LevelLayout.LayerType.Target: Vector2i(3, 0),
+	LevelLayout.LayerType.Box: Vector2i(1, 0),
+	LevelLayout.LayerType.TargetBox: Vector2i(2, 0)
+}
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		GameManager.load_main()
 	elif event.is_action_pressed("reload"):
 		get_tree().reload_current_scene()
+
+
+func _ready() -> void:
+	setup_level()
+
+
+func clear_all_tiles() -> void:
+	for tl in tile_layers.get_children():
+		if tl is TileMapLayer: tl.clear()
+	
+	
+func setup_layer(lt: LevelLayout.LayerType, map: TileMapLayer, layout: LevelLayout) -> void:
+	var tiles: Array[Vector2i] = layout.get_tiles_for_layer(lt)
+	for tc in tiles:
+		map.set_cell(tc, SOURCE_ID, SOURCE_COORDS[lt])
+
+
+func setup_level() -> void:
+	clear_all_tiles()
+	var level_layout: LevelLayout = LevelData.get_level_data("4")
+	
+	setup_layer(LevelLayout.LayerType.Floor, floors, level_layout)
+	setup_layer(LevelLayout.LayerType.Wall, walls, level_layout)
+	setup_layer(LevelLayout.LayerType.Target, target, level_layout)
+	setup_layer(LevelLayout.LayerType.Box, boxes, level_layout)
+	setup_layer(LevelLayout.LayerType.TargetBox, boxes, level_layout)
+	
