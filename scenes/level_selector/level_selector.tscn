@@ -40,7 +40,7 @@ theme_override_constants/margin_bottom = 24
 
 [node name="VB" type="VBoxContainer" parent="MC" unique_id=647490411]
 layout_mode = 2
-theme_override_constants/separation = 84
+theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="MC/VB" unique_id=1126924273]
 layout_mode = 2
